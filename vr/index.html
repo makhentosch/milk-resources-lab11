@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Виртуальный молочный цех</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/" } }
+</script>
+</head>
+<body>
+<header>
+  <div class="title">
+    <b>Виртуальный цех: линия пастеризованного молока</b>
+    <span class="sub">настольный прототип виртуальной среды, данные симуляционные</span>
+  </div>
+  <div class="tabs">
+    <button id="tabMonitor" class="active">Мониторинг линии 1</button>
+    <button id="tabSchedule">Расписание</button>
+  </div>
+  <div class="upd">Данные обновлены: <span id="updated">-</span></div>
+</header>
+
+<main>
+  <div id="scene"></div>
+  <aside id="panel">
+    <div id="panelTitle">Выберите оборудование</div>
+    <div id="panelBody" class="hint">Щёлкните по объекту в цехе: резервуар, пастеризатор, охладитель,
+      фасовочная линия или панель оператора. Вращение сцены: левая кнопка мыши, масштаб: колесо.</div>
+  </aside>
+</main>
+
+<footer>
+  <div class="row">
+    <button id="play">&#9654;</button>
+    <select id="speed">
+      <option value="1">x1</option>
+      <option value="4" selected>x4</option>
+      <option value="12">x12</option>
+    </select>
+    <input type="range" id="slider" min="0" max="287" value="0">
+    <span id="clock">00:00</span>
+    <span id="tariff" class="tag"></span>
+  </div>
+  <div class="row" id="schedControls" hidden>
+    <label>Сценарий
+      <select id="scenario"></select>
+    </label>
+    <div class="switch">
+      <button id="planOrig" class="active">Исходное расписание</button>
+      <button id="planRec">Рекомендуемое расписание</button>
+    </div>
+    <span id="planDesc"></span>
+  </div>
+  <div class="row bottom">
+    <canvas id="chart" height="110"></canvas>
+    <table id="kpi"></table>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
